@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Calendario de Actividades | Gestión de Proyectos de Software</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			color-scheme: dark;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: 'IBM Plex Sans', sans-serif;
+			background:
+				radial-gradient(circle at top left, rgba(34, 211, 238, 0.16), transparent 28%),
+				radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 22%),
+				radial-gradient(circle at bottom center, rgba(16, 185, 129, 0.12), transparent 30%),
+				#030712;
+		}
+
+		h1, h2, h3, .display-font {
+			font-family: 'Space Grotesk', sans-serif;
+		}
+
+		.glass {
+			background: rgba(15, 23, 42, 0.72);
+			border: 1px solid rgba(148, 163, 184, 0.16);
+			backdrop-filter: blur(18px);
+			box-shadow: 0 20px 60px rgba(2, 6, 23, 0.5);
+		}
+
+		.neon-border {
+			box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.18), 0 0 24px rgba(34, 211, 238, 0.08);
+		}
+
+		.hover-lift {
+			transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+		}
+
+		.hover-lift:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 16px 40px rgba(8, 145, 178, 0.12), 0 0 24px rgba(34, 211, 238, 0.12);
+		}
+
+		.grid-dots {
+			background-image:
+				linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+			background-size: 24px 24px;
+		}
+
+		.glow-text {
+			text-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
+		}
+
+		.chip {
+			border: 1px solid rgba(148, 163, 184, 0.16);
+			background: rgba(15, 23, 42, 0.7);
+		}
+
+		.timeline-node {
+			min-width: 8rem;
+		}
+
+		.task-critical {
+			border-color: rgba(248, 113, 113, 0.8) !important;
+			background: rgba(248, 113, 113, 0.14) !important;
+			box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.24), 0 0 24px rgba(248, 113, 113, 0.1);
+		}
+
+		.fade-in {
+			animation: fadeIn 0.6s ease both;
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(12px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+	</style>
+</head>
+<body class="text-slate-100">
+	<div class="grid-dots min-h-screen">
+		<header class="relative overflow-hidden border-b border-slate-800/80">
+			<div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-fuchsia-500/10"></div>
+			<div class="mx-auto max-w-7xl px-6 py-8 lg:px-8 relative">
+				<nav class="flex flex-wrap items-center justify-between gap-4">
+					<div>
+						<p class="text-xs uppercase tracking-[0.35em] text-cyan-300/80">Calendario de Actividades</p>
+						<h1 class="display-font mt-2 text-3xl font-bold tracking-tight text-white lg:text-5xl glow-text">Gestión de Proyectos de Software</h1>
+					</div>
+					<div class="flex flex-wrap gap-3 text-sm">
+						<a href="#dashboard" class="chip hover-lift rounded-full px-4 py-2 text-slate-200">Dashboard</a>
+						<a href="#ruta-critica" class="chip hover-lift rounded-full px-4 py-2 text-slate-200">Ruta Crítica</a>
+						<a href="#quiz" class="chip hover-lift rounded-full px-4 py-2 text-slate-200">Quiz</a>
+						<a href="#comparador" class="chip hover-lift rounded-full px-4 py-2 text-slate-200">Ágil vs Tradicional</a>
+					</div>
+				</nav>
+
+				<div class="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+					<div class="fade-in">
+						<span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200 neon-border">
+							<span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+							Herramienta interactiva para GitHub Pages
+						</span>
+						<p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300 lg:text-xl">
+							Explora el calendario de actividades como si fuera una consola de planeación real: descompone el trabajo con WBS, prueba retrasos en la ruta crítica, responde un quiz de mitigación y compara enfoques ágiles vs tradicionales.
+						</p>
+						<div class="mt-8 flex flex-wrap gap-4">
+							<a href="#dashboard" class="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 hover:shadow-[0_0_24px_rgba(34,211,238,0.35)]">Abrir dashboard</a>
+							<a href="#ruta-critica" class="rounded-xl border border-fuchsia-400/40 bg-fuchsia-400/10 px-5 py-3 font-semibold text-fuchsia-100 transition hover:bg-fuchsia-400/20">Simular retraso</a>
+						</div>
+					</div>
+
+					<div class="glass neon-border rounded-3xl p-6 fade-in lg:p-8">
+						<div class="flex items-center justify-between">
+							<div>
+								<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Vista general</p>
+								<h2 class="mt-2 text-2xl font-bold text-white">Panel de control del proyecto</h2>
+							</div>
+							<div class="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-right">
+								<p class="text-xs uppercase tracking-[0.2em] text-emerald-200/70">Estado</p>
+								<p class="text-sm font-semibold text-emerald-200">Listo para interactuar</p>
+							</div>
+						</div>
+						<div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+							<div class="rounded-2xl border border-slate-700/80 bg-slate-900/60 p-4">
+								<p class="text-slate-400">Inicio estimado</p>
+								<p id="projectStartLabel" class="mt-1 text-lg font-semibold text-white">24 Abr 2026</p>
+							</div>
+							<div class="rounded-2xl border border-slate-700/80 bg-slate-900/60 p-4">
+								<p class="text-slate-400">Fin estimado</p>
+								<p id="projectEndLabel" class="mt-1 text-lg font-semibold text-cyan-300">--</p>
+							</div>
+							<div class="rounded-2xl border border-slate-700/80 bg-slate-900/60 p-4">
+								<p class="text-slate-400">Ruta crítica</p>
+								<p class="mt-1 text-lg font-semibold text-rose-300">Sí, impacta el final</p>
+							</div>
+							<div class="rounded-2xl border border-slate-700/80 bg-slate-900/60 p-4">
+								<p class="text-slate-400">Metodología</p>
+								<p class="mt-1 text-lg font-semibold text-fuchsia-300">Ágil + Tradicional</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<main class="mx-auto max-w-7xl px-6 py-12 lg:px-8 space-y-16">
+			<section id="dashboard" class="space-y-6">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<div>
+						<p class="text-sm uppercase tracking-[0.3em] text-cyan-300/70">Dashboard interactivo</p>
+						<h2 class="display-font mt-2 text-3xl font-bold text-white">Componentes clave del calendario</h2>
+					</div>
+					<p class="max-w-2xl text-sm leading-6 text-slate-400">Selecciona cada componente para ver su propósito y cómo contribuye al calendario de actividades.</p>
+				</div>
+
+				<div class="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+					<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+						<button data-component="WBS" class="component-card hover-lift text-left rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition">
+							<p class="text-xs uppercase tracking-[0.25em] text-cyan-300">WBS</p>
+							<h3 class="mt-3 text-xl font-bold text-white">Desglose del trabajo</h3>
+							<p class="mt-3 text-sm leading-6 text-slate-400">Convierte el alcance en entregables, paquetes y tareas medibles.</p>
+						</button>
+						<button data-component="Hitos" class="component-card hover-lift text-left rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition">
+							<p class="text-xs uppercase tracking-[0.25em] text-fuchsia-300">Hitos</p>
+							<h3 class="mt-3 text-xl font-bold text-white">Puntos de control</h3>
+							<p class="mt-3 text-sm leading-6 text-slate-400">Marcan fechas clave para validar avance, decisiones y entregas.</p>
+						</button>
+						<button data-component="Dependencias" class="component-card hover-lift text-left rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition">
+							<p class="text-xs uppercase tracking-[0.25em] text-emerald-300">Dependencias</p>
+							<h3 class="mt-3 text-xl font-bold text-white">Relaciones entre tareas</h3>
+							<p class="mt-3 text-sm leading-6 text-slate-400">Definen el orden lógico y evitan cuellos de botella por secuencias mal planeadas.</p>
+						</button>
+						<button data-component="Recursos" class="component-card hover-lift text-left rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition">
+							<p class="text-xs uppercase tracking-[0.25em] text-amber-300">Recursos</p>
+							<h3 class="mt-3 text-xl font-bold text-white">Asignación de equipo</h3>
+							<p class="mt-3 text-sm leading-6 text-slate-400">Equilibra disponibilidad, especialidad y carga de trabajo.</p>
+						</button>
+					</div>
+
+					<div id="dashboardDetail" class="glass neon-border rounded-3xl p-6 lg:p-8">
+						<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Detalle del componente</p>
+						<h3 id="componentTitle" class="display-font mt-3 text-3xl font-bold text-white">WBS</h3>
+						<p id="componentDescription" class="mt-4 max-w-3xl text-slate-300 leading-7"></p>
+						<div class="mt-6 grid gap-4 md:grid-cols-3">
+							<div class="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
+								<p class="text-xs uppercase tracking-[0.2em] text-cyan-200/70">Qué resuelve</p>
+								<p id="componentGoal" class="mt-2 text-sm leading-6 text-cyan-50"></p>
+							</div>
+							<div class="rounded-2xl border border-fuchsia-400/20 bg-fuchsia-400/10 p-4">
+								<p class="text-xs uppercase tracking-[0.2em] text-fuchsia-200/70">Ejemplo</p>
+								<p id="componentExample" class="mt-2 text-sm leading-6 text-fuchsia-50"></p>
+							</div>
+							<div class="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
+								<p class="text-xs uppercase tracking-[0.2em] text-emerald-200/70">Impacto</p>
+								<p id="componentImpact" class="mt-2 text-sm leading-6 text-emerald-50"></p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="ruta-critica" class="space-y-6">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<div>
+						<p class="text-sm uppercase tracking-[0.3em] text-rose-300/70">Simulador de Ruta Crítica</p>
+						<h2 class="display-font mt-2 text-3xl font-bold text-white">Mini-juego de retrasos</h2>
+					</div>
+					<div class="rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
+						<p><span class="font-semibold">Regla:</span> si una tarea crítica se retrasa, la fecha final se desplaza.</p>
+					</div>
+				</div>
+
+				<div class="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+					<div class="glass neon-border rounded-3xl p-6 lg:p-8">
+						<div class="flex flex-wrap items-center justify-between gap-3">
+							<div>
+								<p class="text-sm text-slate-400">Ruta propuesta</p>
+								<h3 class="mt-1 text-2xl font-bold text-white">Análisis de impacto en la fecha final</h3>
+							</div>
+							<div class="rounded-2xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-slate-300">
+								Duración base: <span id="baseDurationLabel" class="font-semibold text-cyan-300"></span>
+							</div>
+						</div>
+
+						<div id="criticalFlow" class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-3"></div>
+
+						<div class="mt-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-sm leading-6 text-slate-300">
+							<p id="criticalLesson" class="text-slate-200"></p>
+						</div>
+					</div>
+
+					<div class="space-y-6">
+						<div class="glass neon-border rounded-3xl p-6">
+							<div class="flex items-center justify-between gap-4">
+								<div>
+									<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Acción</p>
+									<h3 class="mt-1 text-2xl font-bold text-white">Introduce un retraso</h3>
+								</div>
+								<span class="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200">Interactivo</span>
+							</div>
+							<div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-1" id="delayButtons"></div>
+						</div>
+
+						<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
+							<div class="glass rounded-3xl p-6">
+								<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Fecha final</p>
+								<p id="finalDateLabel" class="mt-2 text-3xl font-bold text-cyan-300"></p>
+							</div>
+							<div class="glass rounded-3xl p-6">
+								<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Estado actual</p>
+								<p id="criticalStatus" class="mt-2 text-3xl font-bold text-emerald-300"></p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="quiz" class="space-y-6">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<div>
+						<p class="text-sm uppercase tracking-[0.3em] text-emerald-300/70">Quiz de mitigación</p>
+						<h2 class="display-font mt-2 text-3xl font-bold text-white">Resuelve el problema correcto</h2>
+					</div>
+					<div class="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100">
+						<p>Respuestas breves basadas en buenas prácticas de calendario y recursos.</p>
+					</div>
+				</div>
+
+				<div class="grid gap-6 lg:grid-cols-[1fr_0.55fr]">
+					<div class="glass neon-border rounded-3xl p-6 lg:p-8">
+						<div class="flex items-center justify-between gap-4">
+							<div>
+								<p class="text-sm text-slate-400">Pregunta <span id="quizCounter">1</span>/<span id="quizTotal">4</span></p>
+								<h3 id="quizQuestion" class="mt-2 text-2xl font-bold text-white"></h3>
+							</div>
+							<span id="quizBadge" class="rounded-full border border-fuchsia-400/20 bg-fuchsia-400/10 px-3 py-1 text-xs text-fuchsia-200">Práctica</span>
+						</div>
+						<div id="quizOptions" class="mt-6 grid gap-3"></div>
+						<div class="mt-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+							<p class="text-sm uppercase tracking-[0.2em] text-slate-400">Retroalimentación</p>
+							<p id="quizFeedback" class="mt-2 text-sm leading-6 text-slate-300">Elige una respuesta para recibir una pista inmediata.</p>
+						</div>
+						<div class="mt-6 flex flex-wrap gap-3">
+							<button id="quizNextBtn" class="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">Siguiente</button>
+							<button id="quizRestartBtn" class="rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-white">Reiniciar</button>
+						</div>
+					</div>
+
+					<div class="space-y-4">
+						<div class="glass rounded-3xl p-6">
+							<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Puntaje</p>
+							<p id="quizScore" class="mt-2 text-4xl font-bold text-cyan-300">0/4</p>
+						</div>
+						<div class="glass rounded-3xl p-6">
+							<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Objetivo</p>
+							<p class="mt-2 text-slate-300 leading-7">Conectar problemas comunes del calendario con la mitigación correcta: buffers, reasignación, secuenciación y control de capacidad.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="comparador" class="space-y-6">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<div>
+						<p class="text-sm uppercase tracking-[0.3em] text-fuchsia-300/70">Comparador</p>
+						<h2 class="display-font mt-2 text-3xl font-bold text-white">Ágil vs Tradicional</h2>
+					</div>
+					<div class="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-2">
+						<button id="modeAgile" class="mode-btn rounded-xl px-4 py-2 text-sm font-semibold transition">Ágil</button>
+						<button id="modeTraditional" class="mode-btn rounded-xl px-4 py-2 text-sm font-semibold transition">Tradicional</button>
+					</div>
+				</div>
+
+				<div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+					<div class="glass neon-border overflow-hidden rounded-3xl">
+						<div class="overflow-x-auto">
+							<table class="min-w-full text-left text-sm">
+								<thead class="border-b border-slate-800/90 bg-slate-950/70 text-slate-300">
+									<tr>
+										<th class="px-6 py-4 font-semibold">Aspecto</th>
+										<th class="px-6 py-4 font-semibold text-cyan-300">Ágil</th>
+										<th class="px-6 py-4 font-semibold text-fuchsia-300">Tradicional</th>
+									</tr>
+								</thead>
+								<tbody id="comparisonRows" class="divide-y divide-slate-800/90"></tbody>
+							</table>
+						</div>
+					</div>
+
+					<div class="space-y-4">
+						<div class="glass rounded-3xl p-6">
+							<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Herramientas típicas</p>
+							<div class="mt-4 flex flex-wrap gap-3">
+								<span class="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100">Jira</span>
+								<span class="rounded-full border border-fuchsia-400/20 bg-fuchsia-400/10 px-4 py-2 text-sm text-fuchsia-100">Microsoft Project</span>
+								<span class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-100">Tableros visuales</span>
+							</div>
+						</div>
+						<div class="glass rounded-3xl p-6">
+							<p class="text-sm uppercase tracking-[0.25em] text-slate-400">Lectura rápida</p>
+							<p id="comparisonNote" class="mt-3 text-slate-300 leading-7"></p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		const formatDate = (date) => new Intl.DateTimeFormat('es-ES', {
+			day: '2-digit',
+			month: 'short',
+			year: 'numeric'
+		}).format(date);
+
+		const addDays = (date, days) => {
+			const copy = new Date(date);
+			copy.setDate(copy.getDate() + days);
+			return copy;
+		};
+
+		const projectStart = new Date(2026, 3, 24);
+		const criticalTasks = [
+			{ id: 'analisis', name: 'Análisis', days: 3, critical: true, delay: 0 },
+			{ id: 'diseno', name: 'Diseño', days: 4, critical: true, delay: 0 },
+			{ id: 'desarrollo', name: 'Desarrollo', days: 6, critical: true, delay: 0 },
+			{ id: 'qa', name: 'QA', days: 3, critical: true, delay: 0 },
+			{ id: 'documentacion', name: 'Docs', days: 2, critical: false, delay: 0 }
+		];
+
+		const baseDuration = criticalTasks.filter((task) => task.critical).reduce((sum, task) => sum + task.days, 0);
+		const components = {
+			WBS: {
+				title: 'WBS: descomposición del alcance',
+				description: 'El Work Breakdown Structure divide el proyecto en entregables, paquetes de trabajo y tareas pequeñas. Esto hace visible qué se construye, quién lo hace y cuándo debe estar listo.',
+				goal: 'Evitar ambigüedad y convertir el alcance en trabajo estimable.',
+				example: 'Proyecto > Módulo de autenticación > API login > pruebas unitarias.',
+				impact: 'Mejora la estimación, la trazabilidad y el control del avance.'
+			},
+			Hitos: {
+				title: 'Hitos: puntos de validación',
+				description: 'Los hitos no son tareas largas; representan momentos donde el equipo revisa entregables clave, aprueba decisiones o libera una versión.',
+				goal: 'Confirmar que el proyecto avanza al ritmo esperado.',
+				example: 'Aprobación de requisitos, beta funcional, entrega final.',
+				impact: 'Ayudan a detectar desviaciones antes de que sea tarde.'
+			},
+			Dependencias: {
+				title: 'Dependencias: orden lógico',
+				description: 'Las dependencias conectan tareas que no pueden iniciar hasta que otra termine o produzca un resultado. Son la base de la ruta crítica.',
+				goal: 'Evitar secuencias imposibles o bloqueos silenciosos.',
+				example: 'No se prueba una función hasta que exista el desarrollo.',
+				impact: 'Permiten calcular fechas y anticipar cuellos de botella.'
+			},
+			Recursos: {
+				title: 'Asignación de recursos: capacidad del equipo',
+				description: 'Ajusta la disponibilidad de personas, roles y carga de trabajo. Una mala asignación puede retrasar entregas incluso con un plan correcto.',
+				goal: 'Balancear trabajo, especialidad y tiempo disponible.',
+				example: 'Asignar QA cuando termina desarrollo o sumar apoyo si hay sobrecarga.',
+				impact: 'Reduce riesgo de burnout y desfasajes del calendario.'
+			}
+		};
+
+		const quizQuestions = [
+			{
+				prompt: 'El cronograma no tiene buffer para imprevistos. ¿Cuál es la mejor mitigación?',
+				options: [
+					'Aumentar la cantidad de tareas críticas',
+					'Agregar contingencia y reserva de tiempo',
+					'Eliminar todos los hitos'
+				],
+				answer: 1,
+				explanation: 'Un buffer o reserva de contingencia absorbe retrasos y evita que el calendario colapse ante pequeñas variaciones.'
+			},
+			{
+				prompt: 'Un desarrollador está sobrecargado con demasiadas tareas en paralelo. ¿Qué conviene hacer?',
+				options: [
+					'Reasignar trabajo y nivelar la carga',
+					'Aumentar el alcance del sprint',
+					'Ignorar el problema hasta el final del proyecto'
+				],
+				answer: 0,
+				explanation: 'La nivelación de recursos reduce el riesgo de retrasos y mejora la calidad del trabajo.'
+			},
+			{
+				prompt: 'Una dependencia externa está bloqueando a varias tareas. ¿Qué solución es correcta?',
+				options: [
+					'Secuenciar y documentar la dependencia',
+					'Duplicar las tareas bloqueadas',
+					'Cambiar el color del diagrama'
+				],
+				answer: 0,
+				explanation: 'Reconocer y registrar la dependencia permite reordenar el plan y medir el impacto real.'
+			},
+			{
+				prompt: 'El equipo descubre que la estimación fue demasiado optimista. ¿Qué debe hacerse primero?',
+				options: [
+					'Recalcular el plan y revisar supuestos',
+					'Acelerar solo la fase final',
+					'Eliminar la validación'
+				],
+				answer: 0,
+				explanation: 'La corrección empieza por revisar supuestos, reestimar y reprogramar las actividades críticas.'
+			}
+		];
+
+		const comparisonData = {
+			agile: {
+				note: 'En ágil, la estimación suele ser incremental: se planifica por iteraciones, historias y puntos relativos. Jira suele acompañar el seguimiento de backlog, sprints y flujo de trabajo.',
+				rows: [
+					['Estimación', 'Relativa, por historias o puntos', 'Detallada y al inicio del proyecto'],
+					['Herramienta', 'Jira y tableros Kanban/Scrum', 'Microsoft Project y diagramas de Gantt'],
+					['Cambio', 'Se acepta y se re-prioriza', 'Se controla mediante gestión formal'],
+					['Planificación', 'Iterativa y adaptativa', 'Secuencial y predefinida'],
+					['Seguimiento', 'Cadencia corta con revisiones frecuentes', 'Control de hitos y línea base']
+				]
+			},
+			traditional: {
+				note: 'En tradicional, la planificación es más rígida y se apoya en una estimación inicial más completa. Microsoft Project ayuda a modelar dependencias, fechas y ruta crítica con detalle.',
+				rows: [
+					['Estimación', 'Ajuste progresivo por iteraciones', 'Extensiva, antes de ejecutar'],
+					['Herramienta', 'Jira y reportes visuales', 'Microsoft Project y Gantt'],
+					['Cambio', 'Repriorización continua', 'Formal y documentado'],
+					['Planificación', 'Flexible por incrementos', 'Línea base fija con revisión'],
+					['Seguimiento', 'Indicadores por sprint', 'Avance contra cronograma']
+				]
+			}
+		};
+
+		const componentButtons = document.querySelectorAll('.component-card');
+		const componentTitle = document.getElementById('componentTitle');
+		const componentDescription = document.getElementById('componentDescription');
+		const componentGoal = document.getElementById('componentGoal');
+		const componentExample = document.getElementById('componentExample');
+		const componentImpact = document.getElementById('componentImpact');
+
+		const criticalFlow = document.getElementById('criticalFlow');
+		const delayButtons = document.getElementById('delayButtons');
+		const finalDateLabel = document.getElementById('finalDateLabel');
+		const criticalStatus = document.getElementById('criticalStatus');
+		const criticalLesson = document.getElementById('criticalLesson');
+		const projectEndLabel = document.getElementById('projectEndLabel');
+		const baseDurationLabel = document.getElementById('baseDurationLabel');
+
+		const quizQuestion = document.getElementById('quizQuestion');
+		const quizOptions = document.getElementById('quizOptions');
+		const quizFeedback = document.getElementById('quizFeedback');
+		const quizScore = document.getElementById('quizScore');
+		const quizCounter = document.getElementById('quizCounter');
+		const quizTotal = document.getElementById('quizTotal');
+		const quizNextBtn = document.getElementById('quizNextBtn');
+		const quizRestartBtn = document.getElementById('quizRestartBtn');
+
+		const comparisonRows = document.getElementById('comparisonRows');
+		const comparisonNote = document.getElementById('comparisonNote');
+		const modeAgile = document.getElementById('modeAgile');
+		const modeTraditional = document.getElementById('modeTraditional');
+
+		let selectedComponent = 'WBS';
+		let currentQuizIndex = 0;
+		let quizAnswered = false;
+		let score = 0;
+		let comparisonMode = 'agile';
+
+		function renderComponent(name) {
+			const data = components[name];
+			componentTitle.textContent = data.title;
+			componentDescription.textContent = data.description;
+			componentGoal.textContent = data.goal;
+			componentExample.textContent = data.example;
+			componentImpact.textContent = data.impact;
+
+			componentButtons.forEach((button) => {
+				const active = button.dataset.component === name;
+				button.classList.toggle('border-cyan-400/60', active);
+				button.classList.toggle('bg-cyan-400/10', active);
+			});
+		}
+
+		function renderCriticalFlow() {
+			criticalFlow.innerHTML = '';
+			const delay = criticalTasks.find((task) => task.delay > 0 && task.critical)?.delay || 0;
+			const effectiveDuration = baseDuration + delay;
+			const finalDate = addDays(projectStart, effectiveDuration);
+
+			criticalTasks.forEach((task, index) => {
+				const delayClass = task.delay > 0 ? 'task-critical' : 'border-slate-700 bg-slate-900/80';
+				const taskCard = document.createElement('div');
+				taskCard.className = `timeline-node rounded-2xl border p-4 text-sm ${delayClass} hover-lift`;
+				taskCard.innerHTML = `
+					<div class="flex items-center justify-between gap-2">
+						<h4 class="font-semibold text-white">${task.name}</h4>
+						<span class="rounded-full px-2 py-1 text-[11px] ${task.critical ? 'bg-rose-400/10 text-rose-200' : 'bg-amber-400/10 text-amber-200'}">${task.critical ? 'Crítica' : 'Apoyo'}</span>
+					</div>
+					<p class="mt-2 text-slate-400">${task.days} días</p>
+					<p class="mt-1 text-xs ${task.delay ? 'text-rose-200' : 'text-slate-500'}">${task.delay ? `Retraso: +${task.delay} días` : 'Sin retraso'}</p>
+				`;
+				criticalFlow.appendChild(taskCard);
+
+				if (index < criticalTasks.length - 1) {
+					const arrow = document.createElement('div');
+					arrow.className = 'flex items-center justify-center text-slate-600';
+					arrow.innerHTML = '<span class="text-2xl">→</span>';
+					criticalFlow.appendChild(arrow);
+				}
+			});
+
+			finalDateLabel.textContent = formatDate(finalDate);
+			projectEndLabel.textContent = formatDate(finalDate);
+			baseDurationLabel.textContent = `${baseDuration} días`;
+
+			if (delay > 0) {
+				criticalStatus.textContent = `+${delay} días`;
+				criticalStatus.className = 'mt-2 text-3xl font-bold text-rose-300';
+				criticalLesson.textContent = `La tarea crítica retrasada genera un corrimiento directo del proyecto. La nueva fecha final es ${formatDate(finalDate)} porque la ruta crítica no tiene holgura suficiente para absorber el retraso.`;
+			} else {
+				criticalStatus.textContent = 'Sin retrasos';
+				criticalStatus.className = 'mt-2 text-3xl font-bold text-emerald-300';
+				criticalLesson.textContent = 'Si la ruta crítica no sufre retrasos, el proyecto conserva su fecha final base. Prueba un retraso para ver el efecto inmediato sobre el cronograma.';
+			}
+		}
+
+		function renderDelayButtons() {
+			delayButtons.innerHTML = '';
+			criticalTasks.forEach((task) => {
+				const btn = document.createElement('button');
+				btn.className = 'rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-left transition hover:border-rose-400/50 hover:bg-rose-400/10';
+				btn.innerHTML = `
+					<div class="flex items-center justify-between gap-3">
+						<span class="font-semibold text-white">${task.name}</span>
+						<span class="text-xs ${task.critical ? 'text-rose-200' : 'text-amber-200'}">${task.critical ? 'Impacta la fecha final' : 'No altera la ruta crítica'}</span>
+					</div>
+					<p class="mt-2 text-sm text-slate-400">Simular retraso de 2 días</p>
+				`;
+				btn.addEventListener('click', () => {
+					criticalTasks.forEach((item) => {
+						item.delay = 0;
+					});
+					task.delay = 2;
+					renderCriticalFlow();
+				});
+				delayButtons.appendChild(btn);
+			});
+		}
+
+		function renderQuiz() {
+			const current = quizQuestions[currentQuizIndex];
+			quizCounter.textContent = currentQuizIndex + 1;
+			quizTotal.textContent = quizQuestions.length;
+			quizQuestion.textContent = current.prompt;
+			quizOptions.innerHTML = '';
+			quizNextBtn.disabled = !quizAnswered;
+
+			current.options.forEach((option, index) => {
+				const button = document.createElement('button');
+				button.className = 'rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-4 text-left text-slate-200 transition hover:border-cyan-400/50 hover:bg-cyan-400/10';
+				button.textContent = option;
+				button.addEventListener('click', () => {
+					if (quizAnswered) return;
+					quizAnswered = true;
+					const correct = index === current.answer;
+					if (correct) score += 1;
+					quizScore.textContent = `${score}/${quizQuestions.length}`;
+					quizFeedback.innerHTML = correct
+						? `<span class="text-emerald-300 font-semibold">Correcto.</span> ${current.explanation}`
+						: `<span class="text-rose-300 font-semibold">Incorrecto.</span> ${current.explanation}`;
+					quizNextBtn.disabled = false;
+					renderQuizOptionsFeedback(index, current.answer);
+				});
+				quizOptions.appendChild(button);
+			});
+
+			if (currentQuizIndex === quizQuestions.length - 1) {
+				quizNextBtn.textContent = quizAnswered ? 'Ver resultado' : 'Siguiente';
+			} else {
+				quizNextBtn.textContent = 'Siguiente';
+			}
+		}
+
+		function renderQuizOptionsFeedback(selectedIndex, answerIndex) {
+			Array.from(quizOptions.children).forEach((child, index) => {
+				child.classList.remove('border-emerald-400/60', 'border-rose-400/60', 'bg-emerald-400/10', 'bg-rose-400/10');
+				if (index === answerIndex) {
+					child.classList.add('border-emerald-400/60', 'bg-emerald-400/10');
+				}
+				if (index === selectedIndex && selectedIndex !== answerIndex) {
+					child.classList.add('border-rose-400/60', 'bg-rose-400/10');
+				}
+			});
+		}
+
+		function resetQuiz() {
+			currentQuizIndex = 0;
+			score = 0;
+			quizAnswered = false;
+			quizScore.textContent = `0/${quizQuestions.length}`;
+			quizFeedback.textContent = 'Elige una respuesta para recibir una pista inmediata.';
+			quizNextBtn.disabled = true;
+			renderQuiz();
+		}
+
+		function renderComparison() {
+			const mode = comparisonData[comparisonMode];
+			comparisonRows.innerHTML = mode.rows.map(([aspect, agile, traditional]) => `
+				<tr class="hover:bg-slate-900/70 transition">
+					<td class="px-6 py-4 font-medium text-white">${aspect}</td>
+					<td class="px-6 py-4 text-slate-300">${agile}</td>
+					<td class="px-6 py-4 text-slate-300">${traditional}</td>
+				</tr>
+			`).join('');
+			comparisonNote.textContent = mode.note;
+
+			modeAgile.className = comparisonMode === 'agile'
+				? 'mode-btn rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 transition'
+				: 'mode-btn rounded-xl px-4 py-2 text-sm font-semibold text-slate-300 transition hover:text-white';
+			modeTraditional.className = comparisonMode === 'traditional'
+				? 'mode-btn rounded-xl bg-fuchsia-400 px-4 py-2 text-sm font-semibold text-slate-950 transition'
+				: 'mode-btn rounded-xl px-4 py-2 text-sm font-semibold text-slate-300 transition hover:text-white';
+		}
+
+		componentButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				selectedComponent = button.dataset.component;
+				renderComponent(selectedComponent);
+			});
+		});
+
+		quizNextBtn.addEventListener('click', () => {
+			if (!quizAnswered) return;
+			if (currentQuizIndex < quizQuestions.length - 1) {
+				currentQuizIndex += 1;
+				quizAnswered = false;
+				renderQuiz();
+			} else {
+				quizFeedback.innerHTML = `<span class="text-cyan-300 font-semibold">Resultado final:</span> cerraste el quiz con ${score} respuestas correctas de ${quizQuestions.length}.`;
+				quizNextBtn.disabled = true;
+			}
+		});
+
+		quizRestartBtn.addEventListener('click', resetQuiz);
+		modeAgile.addEventListener('click', () => {
+			comparisonMode = 'agile';
+			renderComparison();
+		});
+		modeTraditional.addEventListener('click', () => {
+			comparisonMode = 'traditional';
+			renderComparison();
+		});
+
+		renderComponent(selectedComponent);
+		renderDelayButtons();
+		renderCriticalFlow();
+		renderQuiz();
+		renderComparison();
+	</script>
+</body>
+</html>
+0
